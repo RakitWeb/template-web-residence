@@ -1,0 +1,29 @@
+html { scroll-behavior: smooth; }
+body { -webkit-font-smoothing: antialiased; }
+
+
+#navbar.scrolled {
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: saturate(140%) blur(14px);
+  box-shadow: 0 8px 30px -10px rgba(31,56,39,.15);
+}
+#navbar.scrolled .nav-brand,
+#navbar.scrolled .nav-links a { color: #1d3827; }
+
+
+#navbar:not(.scrolled) .nav-brand,
+#navbar:not(.scrolled) .nav-links a { color: #ffffff; }
+#navbar:not(.scrolled) #menuBtn { background: rgba(255,255,255,0.15); color: #fff; }
+
+
+.reveal { opacity: 0; transform: translateY(40px); }
+.unit-card { transition: transform .5s ease, box-shadow .5s ease; }
+.unit-card:hover { transform: translateY(-6px); box-shadow: 0 30px 60px -20px rgba(31,56,39,.25); }
+
+/* Marquee */
+.marquee { width: 100%; overflow: hidden; mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent); }
+.marquee-track { width: max-content; animation: scroll-x 40s linear infinite; }
+@keyframes scroll-x { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+
+.hero-img { will-change: transform; }

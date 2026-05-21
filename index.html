@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Verdana Residence — Hunian Hijau Modern & Elegan</title>
+<meta name="description" content="Verdana Residence menghadirkan hunian premium bernuansa hijau modern di pusat kota dengan fasilitas lifestyle lengkap." />
+<link rel="canonical" href="/" />
+
+<!-- Tailwind CSS (CDN) -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          serif: ['"Cormorant Garamond"', 'serif'],
+          sans: ['Inter', 'system-ui', 'sans-serif'],
+        },
+        colors: {
+          brand: {
+            50:  '#f1f8f3',
+            100: '#dcecde',
+            200: '#bcd9c1',
+            300: '#8ebf99',
+            400: '#5fa06f',
+            500: '#3f8553',
+            600: '#2f6b42',
+            700: '#275537',
+            800: '#22442e',
+            900: '#1d3827',
+            950: '#0e2014',
+          },
+        },
+        boxShadow: {
+          soft: '0 10px 40px -10px rgba(31, 56, 39, .25)',
+        }
+      },
+    },
+  };
+</script>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Icon library: Lucide -->
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<!-- jQuery + GSAP -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="bg-white text-brand-950 font-sans antialiased">
+
+<!-- Navbar -->
+<header id="navbar" class="fixed inset-x-0 top-0 z-50 transition-all duration-500">
+  <nav class="max-w-7xl mx-auto px-5 md:px-10 py-4 md:py-6 flex items-center justify-between">
+    <a href="#home" class="flex items-center gap-2 group">
+      <span class="w-9 h-9 rounded-full bg-brand-600 grid place-items-center text-white shadow-soft">
+        <i data-lucide="leaf" class="w-5 h-5"></i>
+      </span>
+      <span class="font-serif text-xl md:text-2xl tracking-wide nav-brand">Verdana<span class="text-brand-600">.</span></span>
+    </a>
+
+    <ul class="hidden lg:flex items-center gap-10 text-sm font-medium nav-links">
+      <li><a href="#home" class="hover:text-brand-600 transition">Beranda</a></li>
+      <li><a href="#about" class="hover:text-brand-600 transition">Tentang</a></li>
+      <li><a href="#residential" class="hover:text-brand-600 transition">Hunian</a></li>
+      <li><a href="#lifestyle" class="hover:text-brand-600 transition">Fasilitas</a></li>
+      <li><a href="#gallery" class="hover:text-brand-600 transition">Galeri</a></li>
+      <li><a href="#contact" class="hover:text-brand-600 transition">Kontak</a></li>
+    </ul>
+
+    <a href="#contact" class="hidden lg:inline-flex items-center gap-2 bg-brand-600 hover:bg-brand-700 text-white px-5 py-2.5 rounded-full text-sm font-medium transition shadow-soft">
+      <i data-lucide="message-circle" class="w-4 h-4"></i> Hubungi Kami
+    </a>
+
+    <button id="menuBtn" class="lg:hidden w-10 h-10 grid place-items-center rounded-full bg-white/80 backdrop-blur ring-1 ring-brand-100">
+      <i data-lucide="menu" class="w-5 h-5"></i>
+    </button>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div id="mobileMenu" class="lg:hidden hidden bg-white border-t border-brand-100">
+    <ul class="px-6 py-4 space-y-3 text-brand-900 font-medium">
+      <li><a href="#home">Beranda</a></li>
+      <li><a href="#about">Tentang</a></li>
+      <li><a href="#residential">Hunian</a></li>
+      <li><a href="#lifestyle">Fasilitas</a></li>
+      <li><a href="#gallery">Galeri</a></li>
+      <li><a href="#contact">Kontak</a></li>
+      <li><a href="#contact" class="inline-block bg-brand-600 text-white px-5 py-2 rounded-full">Hubungi Kami</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- Hero -->
+<section id="home" class="relative min-h-screen flex items-end overflow-hidden">
+  <div class="absolute inset-0">
+    <img src="assets/hero.jpg" alt="Verdana Residence tower" class="w-full h-full object-cover scale-110 hero-img" />
+    <div class="absolute inset-0 bg-gradient-to-t from-brand-950/80 via-brand-950/30 to-brand-950/40"></div>
+  </div>
+
+  <div class="relative max-w-7xl mx-auto px-5 md:px-10 pb-20 md:pb-28 pt-40 text-white w-full">
+    <span class="hero-eyebrow inline-flex items-center gap-2 text-xs md:text-sm uppercase tracking-[0.3em] text-brand-200">
+      <span class="w-8 h-px bg-brand-300"></span> Hunian Hijau Modern
+    </span>
+    <h1 class="hero-title font-serif text-5xl md:text-7xl lg:text-8xl leading-[1.05] mt-6 max-w-4xl">
+      Hidup Hijau, <span class="italic text-brand-200">Hidup Elegan.</span>
+    </h1>
+    <p class="hero-sub mt-6 text-base md:text-lg max-w-xl text-white/85">
+      Verdana Residence menghadirkan apartemen premium yang menyatu dengan alam — tempat ketenangan dan gaya hidup modern bertemu di jantung kota.
+    </p>
+    <div class="hero-cta mt-10 flex flex-wrap items-center gap-4">
+      <a href="#residential" class="inline-flex items-center gap-2 bg-white text-brand-900 px-7 py-3.5 rounded-full font-medium hover:bg-brand-50 transition">
+        Jelajahi Hunian <i data-lucide="arrow-right" class="w-4 h-4"></i>
+      </a>
+      <a href="#contact" class="inline-flex items-center gap-2 ring-1 ring-white/70 text-white px-7 py-3.5 rounded-full font-medium hover:bg-white/10 transition">
+        <i data-lucide="play" class="w-4 h-4"></i> Tonton Video
+      </a>
+    </div>
+
+    <!-- Hero stats -->
+    <div class="hero-stats mt-16 grid grid-cols-2 md:grid-cols-4 gap-6 max-w-3xl border-t border-white/20 pt-8">
+      <div><div class="font-serif text-3xl md:text-4xl text-white" data-count="32">0</div><div class="text-xs uppercase tracking-widest text-white/70 mt-1">Lantai</div></div>
+      <div><div class="font-serif text-3xl md:text-4xl text-white" data-count="480">0</div><div class="text-xs uppercase tracking-widest text-white/70 mt-1">Unit</div></div>
+      <div><div class="font-serif text-3xl md:text-4xl text-white" data-count="25">0</div><div class="text-xs uppercase tracking-widest text-white/70 mt-1">Fasilitas</div></div>
+      <div><div class="font-serif text-3xl md:text-4xl text-white" data-count="98">0</div><div class="text-xs uppercase tracking-widest text-white/70 mt-1">% Area Hijau</div></div>
+    </div>
+  </div>
+
+  <!-- scroll indicator -->
+  <div class="absolute bottom-6 right-6 md:right-10 text-white/80 text-xs tracking-widest uppercase flex items-center gap-2">
+    Gulir <span class="w-10 h-px bg-white/60 inline-block"></span>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about" class="py-24 md:py-32 bg-white">
+  <div class="max-w-7xl mx-auto px-5 md:px-10 grid lg:grid-cols-2 gap-16 items-center">
+    <div class="reveal">
+      <img src="assets/interior-1.jpg" alt="Interior apartemen" class="rounded-3xl shadow-soft w-full object-cover aspect-[4/5]" loading="lazy" />
+    </div>
+    <div class="reveal">
+      <span class="text-xs uppercase tracking-[0.3em] text-brand-600">Tentang Verdana</span>
+      <h2 class="font-serif text-4xl md:text-5xl lg:text-6xl mt-4 leading-tight">Hunian elegan yang menyatu dengan <span class="italic text-brand-600">alam</span>.</h2>
+      <p class="mt-6 text-brand-800/80 leading-relaxed">
+        Dirancang dengan filosofi <em>biophilic living</em>, setiap unit Verdana Residence
+        memadukan keindahan arsitektur modern dengan kehijauan tropis. Cahaya alami, sirkulasi udara segar, dan lanskap hijau yang menenangkan menyatu dalam ruang yang sempurna.
+      </p>
+
+      <ul class="mt-8 grid sm:grid-cols-2 gap-4">
+        <li class="flex items-start gap-3"><span class="mt-1 w-8 h-8 rounded-full bg-brand-50 text-brand-600 grid place-items-center"><i data-lucide="trees" class="w-4 h-4"></i></span><div><div class="font-semibold">Desain Biophilic</div><div class="text-sm text-brand-800/70">Hidup berdampingan dengan alam.</div></div></li>
+        <li class="flex items-start gap-3"><span class="mt-1 w-8 h-8 rounded-full bg-brand-50 text-brand-600 grid place-items-center"><i data-lucide="shield-check" class="w-4 h-4"></i></span><div><div class="font-semibold">Keamanan Pintar</div><div class="text-sm text-brand-800/70">Keamanan terintegrasi 24/7.</div></div></li>
+        <li class="flex items-start gap-3"><span class="mt-1 w-8 h-8 rounded-full bg-brand-50 text-brand-600 grid place-items-center"><i data-lucide="map-pin" class="w-4 h-4"></i></span><div><div class="font-semibold">Lokasi Strategis</div><div class="text-sm text-brand-800/70">Pusat kota, akses mudah.</div></div></li>
+        <li class="flex items-start gap-3"><span class="mt-1 w-8 h-8 rounded-full bg-brand-50 text-brand-600 grid place-items-center"><i data-lucide="sparkles" class="w-4 h-4"></i></span><div><div class="font-semibold">Finishing Premium</div><div class="text-sm text-brand-800/70">Material berkualitas tinggi.</div></div></li>
+      </ul>
+
+      <a href="#residential" class="inline-flex items-center gap-2 mt-10 text-brand-700 hover:text-brand-900 font-medium">
+        Pelajari Lebih Lanjut <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Residential -->
+<section id="residential" class="py-24 md:py-32 bg-brand-50/60">
+  <div class="max-w-7xl mx-auto px-5 md:px-10">
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14 reveal">
+      <div>
+        <span class="text-xs uppercase tracking-[0.3em] text-brand-600">Hunian</span>
+        <h2 class="font-serif text-4xl md:text-5xl lg:text-6xl mt-4 leading-tight max-w-2xl">Pilih tipe unit <span class="italic text-brand-600">impian</span> Anda.</h2>
+      </div>
+      <p class="text-brand-800/70 max-w-md">Tiga tipe unit dengan tata ruang fungsional, balkon hijau privat, dan pemandangan kota yang menakjubkan.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8">
+      <!-- Card -->
+      <article class="unit-card group bg-white rounded-3xl overflow-hidden shadow-soft reveal">
+        <div class="overflow-hidden aspect-[4/3]">
+          <img src="assets/interior-1.jpg" alt="Studio" class="w-full h-full object-cover group-hover:scale-105 transition duration-700" loading="lazy" />
+        </div>
+        <div class="p-7">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif text-2xl">Studio Suite</h3>
+            <span class="text-xs px-3 py-1 rounded-full bg-brand-100 text-brand-700">28 m²</span>
+          </div>
+          <p class="mt-3 text-brand-800/70 text-sm leading-relaxed">Kompak, fungsional, sempurna untuk profesional muda.</p>
+          <div class="mt-5 flex items-center gap-5 text-sm text-brand-800/80">
+            <span class="flex items-center gap-1"><i data-lucide="bed" class="w-4 h-4 text-brand-600"></i> 1</span>
+            <span class="flex items-center gap-1"><i data-lucide="bath" class="w-4 h-4 text-brand-600"></i> 1</span>
+            <span class="flex items-center gap-1"><i data-lucide="maximize" class="w-4 h-4 text-brand-600"></i> 28m²</span>
+          </div>
+          <div class="mt-6 flex items-end justify-between">
+            <div><div class="text-xs text-brand-700">Mulai dari</div><div class="font-serif text-2xl">Rp 850 jt</div></div>
+            <a href="#contact" class="text-brand-700 inline-flex items-center gap-1 text-sm font-medium">Detail <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="unit-card group bg-white rounded-3xl overflow-hidden shadow-soft reveal">
+        <div class="overflow-hidden aspect-[4/3]">
+          <img src="assets/interior-2.jpg" alt="One Bedroom" class="w-full h-full object-cover group-hover:scale-105 transition duration-700" loading="lazy" />
+        </div>
+        <div class="p-7">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif text-2xl">Verdana Two</h3>
+            <span class="text-xs px-3 py-1 rounded-full bg-brand-100 text-brand-700">62 m²</span>
+          </div>
+          <p class="mt-3 text-brand-800/70 text-sm leading-relaxed">Tata ruang nyaman dengan dua kamar dan balkon hijau.</p>
+          <div class="mt-5 flex items-center gap-5 text-sm text-brand-800/80">
+            <span class="flex items-center gap-1"><i data-lucide="bed" class="w-4 h-4 text-brand-600"></i> 2</span>
+            <span class="flex items-center gap-1"><i data-lucide="bath" class="w-4 h-4 text-brand-600"></i> 1</span>
+            <span class="flex items-center gap-1"><i data-lucide="maximize" class="w-4 h-4 text-brand-600"></i> 62m²</span>
+          </div>
+          <div class="mt-6 flex items-end justify-between">
+            <div><div class="text-xs text-brand-700">Mulai dari</div><div class="font-serif text-2xl">Rp 1.4 M</div></div>
+            <a href="#contact" class="text-brand-700 inline-flex items-center gap-1 text-sm font-medium">Detail <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="unit-card group bg-white rounded-3xl overflow-hidden shadow-soft reveal">
+        <div class="overflow-hidden aspect-[4/3]">
+          <img src="assets/exterior.jpg" alt="Penthouse" class="w-full h-full object-cover group-hover:scale-105 transition duration-700" loading="lazy" />
+        </div>
+        <div class="p-7">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif text-2xl">Sky Penthouse</h3>
+            <span class="text-xs px-3 py-1 rounded-full bg-brand-100 text-brand-700">120 m²</span>
+          </div>
+          <p class="mt-3 text-brand-800/70 text-sm leading-relaxed">Hunian eksklusif dengan pemandangan kota 270°.</p>
+          <div class="mt-5 flex items-center gap-5 text-sm text-brand-800/80">
+            <span class="flex items-center gap-1"><i data-lucide="bed" class="w-4 h-4 text-brand-600"></i> 3</span>
+            <span class="flex items-center gap-1"><i data-lucide="bath" class="w-4 h-4 text-brand-600"></i> 2</span>
+            <span class="flex items-center gap-1"><i data-lucide="maximize" class="w-4 h-4 text-brand-600"></i> 120m²</span>
+          </div>
+          <div class="mt-6 flex items-end justify-between">
+            <div><div class="text-xs text-brand-700">Mulai dari</div><div class="font-serif text-2xl">Rp 3.2 M</div></div>
+            <a href="#contact" class="text-brand-700 inline-flex items-center gap-1 text-sm font-medium">Detail <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Lifestyle / Amenities -->
+<section id="lifestyle" class="py-24 md:py-32 bg-white">
+  <div class="max-w-7xl mx-auto px-5 md:px-10">
+    <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+      <span class="text-xs uppercase tracking-[0.3em] text-brand-600">Fasilitas</span>
+      <h2 class="font-serif text-4xl md:text-5xl lg:text-6xl mt-4 leading-tight">Fasilitas yang menghidupkan <span class="italic text-brand-600">hari Anda</span>.</h2>
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-6">
+      <div class="lg:row-span-2 relative group rounded-3xl overflow-hidden h-[480px] reveal">
+        <img src="assets/amenity-pool.jpg" alt="Kolam Renang" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-700" loading="lazy" />
+        <div class="absolute inset-0 bg-gradient-to-t from-brand-950/80 to-transparent"></div>
+        <div class="absolute bottom-0 p-7 text-white">
+          <i data-lucide="waves" class="w-7 h-7 mb-3"></i>
+          <h3 class="font-serif text-3xl">Kolam Renang Infinity</h3>
+          <p class="text-white/80 text-sm mt-2 max-w-xs">Berenang sambil menikmati panorama kota dari ketinggian.</p>
+        </div>
+      </div>
+
+      <div class="relative group rounded-3xl overflow-hidden h-[230px] reveal">
+        <img src="assets/amenity-gym.jpg" alt="Pusat Kebugaran" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-700" loading="lazy" />
+        <div class="absolute inset-0 bg-gradient-to-t from-brand-950/80 to-transparent"></div>
+        <div class="absolute bottom-0 p-6 text-white">
+          <i data-lucide="dumbbell" class="w-6 h-6 mb-2"></i>
+          <h3 class="font-serif text-2xl">Pusat Kebugaran</h3>
+        </div>
+      </div>
+
+      <div class="relative group rounded-3xl overflow-hidden h-[230px] reveal">
+        <img src="assets/amenity-garden.jpg" alt="Taman Tropis" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-700" loading="lazy" />
+        <div class="absolute inset-0 bg-gradient-to-t from-brand-950/80 to-transparent"></div>
+        <div class="absolute bottom-0 p-6 text-white">
+          <i data-lucide="trees" class="w-6 h-6 mb-2"></i>
+          <h3 class="font-serif text-2xl">Taman Tropis</h3>
+        </div>
+      </div>
+
+      <div class="rounded-3xl bg-brand-50 p-7 flex flex-col justify-between h-[230px] reveal">
+        <div>
+          <i data-lucide="coffee" class="w-6 h-6 text-brand-700"></i>
+          <h3 class="font-serif text-2xl mt-3">Lounge & Kafe</h3>
+          <p class="text-sm text-brand-800/70 mt-2">Tempat bersantai dan bekerja dengan suasana hangat.</p>
+        </div>
+        <a href="#contact" class="text-brand-700 text-sm inline-flex items-center gap-1">Selengkapnya <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+      </div>
+
+      <div class="rounded-3xl bg-brand-900 p-7 flex flex-col justify-between h-[230px] reveal text-white">
+        <div>
+          <i data-lucide="music" class="w-6 h-6 text-brand-200"></i>
+          <h3 class="font-serif text-2xl mt-3">Ruang Komunitas</h3>
+          <p class="text-sm text-white/70 mt-2">Ruang berkumpul dan berkreasi bersama penghuni.</p>
+        </div>
+        <a href="#contact" class="text-brand-200 text-sm inline-flex items-center gap-1">Selengkapnya <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Gallery / Marquee -->
+<section id="gallery" class="py-24 md:py-32 bg-brand-950 text-white overflow-hidden">
+  <div class="max-w-7xl mx-auto px-5 md:px-10 mb-14 reveal">
+    <span class="text-xs uppercase tracking-[0.3em] text-brand-300">Galeri</span>
+    <h2 class="font-serif text-4xl md:text-5xl lg:text-6xl mt-4 leading-tight max-w-2xl">Sebuah pengalaman <span class="italic text-brand-300">visual</span>.</h2>
+  </div>
+  <div class="marquee">
+    <div class="marquee-track flex gap-6">
+      <img src="assets/interior-1.jpg" class="h-80 w-[28rem] object-cover rounded-2xl" alt="">
+      <img src="assets/amenity-pool.jpg" class="h-80 w-[28rem] object-cover rounded-2xl" alt="">
+      <img src="assets/interior-2.jpg" class="h-80 w-[28rem] object-cover rounded-2xl" alt="">
+      <img src="assets/amenity-garden.jpg" class="h-80 w-[28rem] object-cover rounded-2xl" alt="">
+      <img src="assets/amenity-gym.jpg" class="h-80 w-[28rem] object-cover rounded-2xl" alt="">
+      <img src="assets/exterior.jpg" class="h-80 w-[28rem] object-cover rounded-2xl" alt="">
+      <!-- duplicate for seamless loop -->
+      <img src="assets/interior-1.jpg" class="h-80 w-[28rem] object-cover rounded-2xl" alt="" aria-hidden="true">
+      <img src="assets/amenity-pool.jpg" class="h-80 w-[28rem] object-cover rounded-2xl" alt="" aria-hidden="true">
+      <img src="assets/interior-2.jpg" class="h-80 w-[28rem] object-cover rounded-2xl" alt="" aria-hidden="true">
+      <img src="assets/amenity-garden.jpg" class="h-80 w-[28rem] object-cover rounded-2xl" alt="" aria-hidden="true">
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="py-24 md:py-32 bg-white">
+  <div class="max-w-5xl mx-auto px-5 md:px-10 text-center reveal">
+    <span class="text-xs uppercase tracking-[0.3em] text-brand-600">Testimoni</span>
+    <h2 class="font-serif text-4xl md:text-5xl mt-4">Apa kata penghuni kami.</h2>
+
+    <div class="mt-14 grid md:grid-cols-3 gap-6 text-left">
+      <figure class="bg-brand-50 p-7 rounded-3xl reveal">
+        <i data-lucide="quote" class="w-7 h-7 text-brand-600"></i>
+        <blockquote class="mt-4 text-brand-900 leading-relaxed">"Tinggal di sini terasa seperti liburan setiap hari. Hijau, sejuk, dan tenang."</blockquote>
+        <figcaption class="mt-5 text-sm text-brand-800/70">— Sugeng BMW., Penghuni</figcaption>
+      </figure>
+      <figure class="bg-brand-50 p-7 rounded-3xl reveal">
+        <i data-lucide="quote" class="w-7 h-7 text-brand-600"></i>
+        <blockquote class="mt-4 text-brand-900 leading-relaxed">"Fasilitas lengkap, desain modern, dan manajemen yang responsif. Sangat direkomendasikan!"</blockquote>
+        <figcaption class="mt-5 text-sm text-brand-800/70">— Rafi H., Penghuni</figcaption>
+      </figure>
+      <figure class="bg-brand-50 p-7 rounded-3xl reveal">
+        <i data-lucide="quote" class="w-7 h-7 text-brand-600"></i>
+        <blockquote class="mt-4 text-brand-900 leading-relaxed">"Investasi terbaik. Lokasi strategis dan nilai propertinya terus tumbuh."</blockquote>
+        <figcaption class="mt-5 text-sm text-brand-800/70">— Karina aespa., Investor</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- Contact / CTA -->
+<section id="contact" class="py-24 md:py-32 bg-brand-50">
+  <div class="max-w-7xl mx-auto px-5 md:px-10 grid lg:grid-cols-2 gap-14 items-center">
+    <div class="reveal">
+      <span class="text-xs uppercase tracking-[0.3em] text-brand-600">Hubungi Kami</span>
+      <h2 class="font-serif text-4xl md:text-5xl lg:text-6xl mt-4 leading-tight">Jadwalkan <span class="italic text-brand-600">kunjungan privat</span> Anda.</h2>
+      <p class="mt-6 text-brand-800/80 max-w-md">Tim marketing kami siap memandu Anda menemukan hunian sempurna di Verdana Residence.</p>
+
+      <ul class="mt-10 space-y-5">
+        <li class="flex items-center gap-4"><span class="w-11 h-11 rounded-full bg-white grid place-items-center shadow-soft"><i data-lucide="phone" class="w-5 h-5 text-brand-600"></i></span><div><div class="text-xs text-brand-700 uppercase tracking-widest">Telepon</div><div class="font-medium">+62 819 0012 0132</div></div></li>
+        <li class="flex items-center gap-4"><span class="w-11 h-11 rounded-full bg-white grid place-items-center shadow-soft"><i data-lucide="mail" class="w-5 h-5 text-brand-600"></i></span><div><div class="text-xs text-brand-700 uppercase tracking-widest">Email</div><div class="font-medium">halo@verdanaresidence.id</div></div></li>
+        <li class="flex items-center gap-4"><span class="w-11 h-11 rounded-full bg-white grid place-items-center shadow-soft"><i data-lucide="map-pin" class="w-5 h-5 text-brand-600"></i></span><div><div class="text-xs text-brand-700 uppercase tracking-widest">Lokasi</div><div class="font-medium">Jl. Hijau Lestari No. 88, Jakarta Selatan</div></div></li>
+      </ul>
+    </div>
+
+    <form id="contactForm" class="bg-white rounded-3xl p-7 md:p-10 shadow-soft reveal space-y-5">
+      <div>
+        <label class="text-xs uppercase tracking-widest text-brand-700">Nama Lengkap</label>
+        <input type="text" required class="w-full mt-2 border-b border-brand-200 focus:border-brand-600 outline-none py-2 bg-transparent" placeholder="Nama Anda" />
+      </div>
+      <div class="grid sm:grid-cols-2 gap-5">
+        <div>
+          <label class="text-xs uppercase tracking-widest text-brand-700">Email</label>
+          <input type="email" required class="w-full mt-2 border-b border-brand-200 focus:border-brand-600 outline-none py-2 bg-transparent" placeholder="anda@email.com" />
+        </div>
+        <div>
+          <label class="text-xs uppercase tracking-widest text-brand-700">WhatsApp</label>
+          <input type="tel" required class="w-full mt-2 border-b border-brand-200 focus:border-brand-600 outline-none py-2 bg-transparent" placeholder="+62..." />
+        </div>
+      </div>
+      <div>
+        <label class="text-xs uppercase tracking-widest text-brand-700">Tipe Unit</label>
+        <select class="w-full mt-2 border-b border-brand-200 focus:border-brand-600 outline-none py-2 bg-transparent">
+          <option>Studio Suite</option>
+          <option>Verdana Two</option>
+          <option>Sky Penthouse</option>
+        </select>
+      </div>
+      <div>
+        <label class="text-xs uppercase tracking-widest text-brand-700">Pesan</label>
+        <textarea rows="3" class="w-full mt-2 border-b border-brand-200 focus:border-brand-600 outline-none py-2 bg-transparent" placeholder="Ceritakan kebutuhan Anda..."></textarea>
+      </div>
+      <button type="submit" class="w-full bg-brand-600 hover:bg-brand-700 text-white py-4 rounded-full font-medium transition inline-flex items-center justify-center gap-2">
+        Jadwalkan Kunjungan <i data-lucide="arrow-right" class="w-4 h-4"></i>
+      </button>
+      <p id="formMsg" class="text-sm text-brand-700 hidden">Terima kasih! Tim kami akan menghubungi Anda segera.</p>
+    </form>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-brand-950 text-white/80">
+  <div class="max-w-7xl mx-auto px-5 md:px-10 py-16 grid md:grid-cols-4 gap-10">
+    <div class="md:col-span-2">
+      <div class="flex items-center gap-2">
+        <span class="w-9 h-9 rounded-full bg-brand-600 grid place-items-center text-white"><i data-lucide="leaf" class="w-5 h-5"></i></span>
+        <span class="font-serif text-2xl text-white">Verdana<span class="text-brand-300">.</span></span>
+      </div>
+      <p class="mt-5 max-w-sm text-sm leading-relaxed">Hunian hijau modern dengan filosofi biophilic living. Tempat ketenangan dan gaya hidup bertemu.</p>
+      <div class="flex items-center gap-3 mt-6">
+        <a href="#" class="w-10 h-10 rounded-full ring-1 ring-white/20 grid place-items-center hover:bg-brand-600 transition"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+        <a href="#" class="w-10 h-10 rounded-full ring-1 ring-white/20 grid place-items-center hover:bg-brand-600 transition"><i data-lucide="facebook" class="w-4 h-4"></i></a>
+        <a href="#" class="w-10 h-10 rounded-full ring-1 ring-white/20 grid place-items-center hover:bg-brand-600 transition"><i data-lucide="youtube" class="w-4 h-4"></i></a>
+      </div>
+    </div>
+    <div>
+      <h4 class="text-white font-medium mb-4">Jelajahi</h4>
+      <ul class="space-y-3 text-sm">
+        <li><a href="#about" class="hover:text-white">Tentang</a></li>
+        <li><a href="#residential" class="hover:text-white">Hunian</a></li>
+        <li><a href="#lifestyle" class="hover:text-white">Fasilitas</a></li>
+        <li><a href="#gallery" class="hover:text-white">Galeri</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="text-white font-medium mb-4">Kontak</h4>
+      <ul class="space-y-3 text-sm">
+        <li>+62 819 0012 0132</li>
+        <li>halo@verdanaresidence.id</li>
+        <li>Jl. Hijau Lestari No. 88<br>Jakarta Selatan</li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-white/10 py-6 text-center text-xs text-white/50">
+    © 2026 Verdana Residence. Hak cipta dilindungi.
+  </div>
+</footer>
+
+<a href="https://wa.me/6281234567890" class="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-brand-600 text-white grid place-items-center shadow-soft hover:bg-brand-700 transition">
+  <i data-lucide="message-circle" class="w-6 h-6"></i>
+</a>
+
+<script src="main.js"></script>
+</body>
+</html>
